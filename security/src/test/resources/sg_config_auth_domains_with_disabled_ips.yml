@@ -23,7 +23,7 @@ sg_config:
       authentication_domain_basic_internal_with_disabled_ip:
         http_enabled: true
         transport_enabled: true
-        enabled_only_for_hosts: 
+        enabled_only_for_ips: 
           - "127.0.0.2"        
         order: 1
         http_authenticator:
