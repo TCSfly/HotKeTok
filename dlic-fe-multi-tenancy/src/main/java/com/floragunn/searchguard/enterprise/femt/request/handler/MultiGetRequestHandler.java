@@ -47,29 +47,17 @@ public class MultiGetRequestHandler extends RequestHandler<MultiGetRequest> {
             threadContext.putHeader(SG_FILTER_LEVEL_FEMT_DONE, request.toString());
             MultiGetRequest scopedRequest = multiGetMapper.toScopedMultiGetRequest(request, requestedTenant);
 
-            nodeClient.multiGet(scopedRequest, new ActionListener<>() {
-                @Override
-                public void onResponse(MultiGetResponse multiGetItemResponses) {
-                    try {
+            TenantScopedActionListenerWrapper<MultiGetResponse> listenerWrapper = new TenantScopedActionListenerWrapper<>(
+                    listener,
+                    (response) -> storedContext.restore(),
+                    multiGetMapper::toUnscopedMultiGetResponse,
+                    (ex) -> {
+                        log.error("An error occurred while sending multi get request", ex);
                         storedContext.restore();
-
-                        MultiGetResponse response = multiGetMapper.toUnscopedMultiGetResponse(multiGetItemResponses);
-                        @SuppressWarnings("unchecked")
-                        ActionListener<MultiGetResponse> multiGetListener = (ActionListener<MultiGetResponse>) listener;
-                        multiGetListener.onResponse(response);
-                    } catch (Exception e) {
-                        log.error("An error occurred while handling multi get response", e);
-                        onFailure(e);
                     }
-                }
+            );
 
-                @Override
-                public void onFailure(Exception e) {
-                    log.error("An error occurred while sending multi get request", e);
-                    storedContext.restore();
-                    listener.onFailure(e);
-                }
-            });
+            nodeClient.multiGet(scopedRequest, listenerWrapper);
 
             return SyncAuthorizationFilter.Result.INTERCEPTED;
         }
