@@ -122,6 +122,7 @@ sg_config:
           description: "Authenticate via HTTP Basic against internal users database"
           http_enabled: true
           transport_enabled: true
+          session_enabled: true
           order: 4
           http_authenticator:
             type: basic
@@ -156,7 +157,7 @@ sg_config:
               roles_key: null
               subject_key: null
           authentication_backend:
-            type: noop
+            type: noop              
         sg_issued_jwt_auth_domain:
           description: "Authenticate via Json Web Tokens issued by Search Guard"
           http_enabled: false
@@ -209,7 +210,7 @@ sg_config:
               # {0} is substituted with the username 
               usersearch: '(sAMAccountName={0})'
               # Use this attribute from the user as username (if not set then DN is used)
-              username_attribute: null
+              username_attribute: null                 
       authz:    
         roles_from_myldap:
           description: "Authorize via LDAP or Active Directory"
