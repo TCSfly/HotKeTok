@@ -19,6 +19,7 @@ package com.floragunn.searchguard.configuration;
 
 import org.elasticsearch.action.get.MultiGetResponse.Failure;
 
+import com.floragunn.searchguard.sgconf.impl.CType;
 import com.floragunn.searchguard.sgconf.impl.SgDynamicConfiguration;
 
 public interface ConfigCallback {
@@ -27,5 +28,7 @@ public interface ConfigCallback {
     void noData(String id, String type);
     void singleFailure(Failure failure);
     void failure(Throwable t);
+    void failure(Throwable t, CType ctype);
+
 
 }
