@@ -17,7 +17,7 @@
 
 package com.floragunn.searchguard.authc;
 
-import com.floragunn.searchguard.modules.state.ComponentStateProvider;
+import com.floragunn.searchsupport.cstate.ComponentStateProvider;
 
 public interface AuthenticationFrontend extends ComponentStateProvider {
     /**
