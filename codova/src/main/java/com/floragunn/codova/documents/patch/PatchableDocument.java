@@ -19,14 +19,15 @@ package com.floragunn.codova.documents.patch;
 
 import com.floragunn.codova.documents.DocNode;
 import com.floragunn.codova.documents.Document;
+import com.floragunn.codova.documents.Parser;
 import com.floragunn.codova.validation.ConfigValidationException;
 
-public interface PatchableDocument<T> extends Document {
-    default T patch(DocPatch patch) throws ConfigValidationException {
+public interface PatchableDocument<T> extends Document<T> {
+    default T patch(DocPatch patch, Parser.Context context) throws ConfigValidationException {
         DocNode patchedDocNode = patch.apply(this.toDocNode());
         
-        return parseI(patchedDocNode);
+        return parseI(patchedDocNode, context);
     }
     
-    T parseI(DocNode docNode) throws ConfigValidationException;
+    T parseI(DocNode docNode, Parser.Context context) throws ConfigValidationException;
 }
