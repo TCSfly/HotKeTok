@@ -9,10 +9,11 @@ sg_config:
     disable_intertransport_auth: false
     respect_request_indices_options: false
     license: null
+    field_anonymization_salt2: abcabcabcabc1234
     kibana:
       multitenancy_enabled: true
       server_username: "kibanaserver"
-      index: ".kibana"
+      index: ".kibana"    
     http:
       anonymous_auth_enabled: false
       xff:
